@@ -1,0 +1,223 @@
+@import url(header.css);
+@import url(categorias.css);
+
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f1f1f1;
+  color: #333;
+}
+
+#telaInicial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9800, #ff7043, #ff5722);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* shapes decorativos circulares */
+#telaInicial::before,
+#telaInicial::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.25;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+#telaInicial::before {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle at center, #fff176, transparent);
+  top: -120px;
+  left: -120px;
+}
+
+#telaInicial::after {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle at center, #ffcc80, transparent);
+  bottom: -150px;
+  right: -150px;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-20px); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.titulo {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+  animation: bounce 1.5s infinite ease-in-out;
+}
+
+.subtitulo {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.botoes button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #ffd54f;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  margin: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.botoes img {
+  width: 20px;
+  height: 20px;
+}
+
+button:hover {
+  background-color: #ffcc80;
+  transform: scale(1.05);
+}
+
+.oculto {
+  display: none;
+}
+
+#menu {
+  padding: 0;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.7rem;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* ---------- Categorias redondas (mobile) ---------- */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(4, 85px);
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.categorias button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ff9800;
+  border: none;
+  border-radius: 50%;
+  width: 85px;
+  height: 85px;
+  color: rgb(255, 255, 255);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s;
+  text-align: center;
+  user-select: none;
+  gap: 5px;
+}
+
+.categorias button:hover {
+  background: #fb8c00;
+  transform: scale(1.05);
+}
+
+.categorias img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+/* ---------- Categorias versão desktop ---------- */
+@media screen and (min-width: 768px) {
+  .categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start; 
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  .categorias button {
+    width: auto;       
+    height: 70px;      
+    padding: 0 15px;  
+    border-radius: 35px; 
+    font-size: 1rem;   
+    flex-direction: row;
+  }
+
+  .categorias img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0;
+    margin-right: 8px;
+  }
+}
+
+/* ---------- Resultados ---------- */
+#resultados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.video-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.voltar {
+  display: inline-block;
+  margin: 10px;
+  text-decoration: none;
+  font-size: 18px;
+  color: #333;
+}
+
+.voltar i {
+  margin-right: 8px;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
